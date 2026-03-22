@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1a2f24;
+  --muted: #4f6b5e;
+  --surface: #f6faf6;
+  --surface-2: #eef6ef;
+  --matcha: #7cb894;
+  --matcha-deep: #3d6b52;
+  --matcha-light: #c8e8d0;
+  --sakura: #f4b8c5;
+  --sakura-deep: #e06b8a;
+  --cream: #fff8f4;
+  --border: color-mix(in oklab, var(--ink) 12%, transparent);
+  --shadow-soft: 0 18px 50px -24px color-mix(in oklab, var(--matcha-deep) 45%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--cream);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+body {
+  background: radial-gradient(
+      1200px 800px at 10% -10%,
+      color-mix(in oklab, var(--sakura) 35%, white),
+      transparent 55%
+    ),
+    radial-gradient(900px 600px at 100% 0%, color-mix(in oklab, var(--matcha-light) 50%, white), transparent 50%),
+    var(--cream);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.matcha-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(color-mix(in oklab, var(--matcha) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--matcha) 12%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 0%, transparent 70%);
+}
+
+.matcha-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.55;
+}
+
+.matcha-blob-1 {
+  width: 420px;
+  height: 420px;
+  left: -120px;
+  top: 10%;
+  background: radial-gradient(circle at 30% 30%, var(--matcha-light), var(--matcha));
+}
+
+.matcha-blob-2 {
+  width: 360px;
+  height: 360px;
+  right: -80px;
+  top: 24%;
+  background: radial-gradient(circle at 70% 40%, var(--sakura), transparent 70%);
+}
+
+.matcha-blob-3 {
+  width: 300px;
+  height: 300px;
+  left: 40%;
+  bottom: -40px;
+  background: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--sakura) 40%, var(--matcha-light)), transparent);
+}
+
+.card {
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, white 86%, var(--surface));
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--matcha-deep), var(--matcha));
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--matcha-deep) 55%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px -14px color-mix(in oklab, var(--matcha-deep) 60%, transparent);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--sakura-deep) 35%, var(--border));
+  background: color-mix(in oklab, white 90%, var(--sakura));
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: color-mix(in oklab, white 75%, var(--sakura));
+  transform: translateY(-1px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, white 70%, var(--surface-2));
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}

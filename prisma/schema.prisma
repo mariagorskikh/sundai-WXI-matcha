@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Rsvp {
+  id        String   @id @default(cuid())
+  eventDate String
+  name      String?
+  email     String?
+  createdAt DateTime @default(now())
+
+  @@index([eventDate])
+  @@unique([eventDate, email])
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  eventDate String?
+  rating    Int
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([eventDate])
+}
